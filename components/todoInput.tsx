@@ -1,6 +1,6 @@
 import { View, TextInput, Button } from "react-native";
 import { styles } from "../todoStyles";
-import { Item } from "../App";
+import { Item } from "../hooks/useTodos"
 
 interface Props {
   input: string;
@@ -10,7 +10,7 @@ interface Props {
 
 }
 
-const TodoInput = ({ input, setInput, addTask, saveData}: Props) => (
+const TodoInput = ({ input, setInput, addTask}: Props) => (
       <View style={styles.inputContainer}>
       <TextInput
       style={styles.input}
@@ -20,7 +20,7 @@ const TodoInput = ({ input, setInput, addTask, saveData}: Props) => (
       value={input}
       ></TextInput>
 
-      <Button title='save' onPress={saveData}></Button>
+      <Button title='Add' onPress={addTask}></Button>
       </View>
 );
 

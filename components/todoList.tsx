@@ -1,20 +1,23 @@
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { styles } from "../todoStyles";
-import { Item } from "../App";
+import { Item } from "../hooks/useTodos"
 
 interface Props {
     items: Item[];
     markAsDone: (id: string) => void;
+    deleteTask: (id: string) => void;
 }
 
-const TodoList = ({ items, markAsDone}: Props) => (
+const TodoList = ({ items, markAsDone, deleteTask}: Props) => (
 
   <FlatList
       data={items}
       extraData={items}
       keyExtractor={item => item.id}
       renderItem={({ item }) => (
-        <TouchableOpacity onPress={()=> markAsDone(item.id)}>
+        <TouchableOpacity onPress={()=> markAsDone(item.id)}
+        onLongPress={() => deleteTask(item.id)}
+        delayLongPress={500}>
         <View style={styles.rowFront}>
 
           <Text 
